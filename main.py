@@ -1,18 +1,12 @@
 import json,os,re
-W=re.compile(r'[^\W_]+').findall
-L=lambda s:[x.lower() for x in W(s)]
 f=os.listdir('/input')[0]
-d=json.load(open('/input/'+f))
-s={x for x in L(d['message']) if len(x)>2}
-u=[h[6:] for h in d['history'] if h[1]=='s']
-p=[h[11:] for h in d['history'] if h[1]=='o']
-n=[]
-for h in u:
- if any(x.lower() in s for x in W(h)):
-  for x in W(h):
-   if x[0].isupper() and x!='I' and x not in n:n.append(x)
-M={'happy':'yay','sad':'hug','tired':'nap','anxious':'calm','angry':'vent','excited':'hype','lonely':'alone','bored':'game'}
-r=d['name']+', '+M[d['mood']]+(' '+' '.join(n) if n else '')
-if p and L(r)==L(p[-1]):r+=' again'
-o=[x for x in W(d['message']) if x[0].isupper() and x!='I']
-json.dump({'reply':r,'remember':o},open('/output/'+f[:-3]+'.out','w'))
+n,m,h,s=json.load(open('/input/'+f)).values()
+F=re.findall
+G=lambda t:{x.lower()for x in F(r'\w+',t)if len(x)>2}
+N=lambda t:[w for w in F(r'\w+',t)if w[0].isupper()and w!='I']
+S=G(s)
+R=[w for l in h if l[0]=='u'and G(l[6:])&S for w in N(l[6:])]
+D='ap yay ad hug ir nap nx safe ng vent xc hype on alone or game'
+w=D[D.find(m[1:3])+3:].split()[0]
+q=N(s)
+print(json.dumps({'reply':' '.join([n,w,'x']+R),'remember':[' '.join(q)]if q else[]}),file=open('/output/'+f[:-3]+'.out','w'))
